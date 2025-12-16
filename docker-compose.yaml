@@ -1,0 +1,45 @@
+version: "3.8"
+
+services:
+  postgresql:
+    image: bitnami/postgresql:latest
+    environment:
+      - POSTGRESQL_USERNAME=${POSTGRES_SUPER_USER}
+      - POSTGRESQL_PASSWORD=${POSTGRES_SUPER_PASSWORD}
+      - POSTGRESQL_DATABASE=${POSTGRES_DB}
+    volumes:
+      - postgresql_data:/bitnami/postgresql
+    networks:
+      - wordpress_network
+
+  wordpress:
+    image: bitnami/wordpress:latest
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      - WORDPRESS_DATABASE_HOST=postgresql
+      - WORDPRESS_DATABASE_PORT_NUMBER=5432
+      - WORDPRESS_DATABASE_USER=${POSTGRES_SUPER_USER}
+      - WORDPRESS_DATABASE_PASSWORD=${POSTGRES_SUPER_PASSWORD}
+      - WORDPRESS_DATABASE_NAME=${POSTGRES_DB}
+      - WORDPRESS_USERNAME=${WORDPRESS_USERNAME}
+      - WORDPRESS_PASSWORD=${WORDPRESS_PASSWORD}
+      - WORDPRESS_EMAIL=${WORDPRESS_EMAIL}
+      - WORDPRESS_FIRST_NAME=${WORDPRESS_FIRST_NAME}
+      - WORDPRESS_LAST_NAME=${WORDPRESS_LAST_NAME}
+      - WORDPRESS_BLOG_NAME=${WORDPRESS_BLOG_NAME}
+    volumes:
+      - wordpress_data:/bitnami/wordpress
+    depends_on:
+      - postgresql
+    networks:
+      - wordpress_network
+
+volumes:
+  postgresql_data:
+  wordpress_data:
+
+networks:
+  wordpress_network:
+    driver: bridge
