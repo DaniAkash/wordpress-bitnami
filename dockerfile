@@ -28,9 +28,10 @@ ENV WORDPRESS_BLOG_NAME=${WORDPRESS_BLOG_NAME}
 
 USER root
 
-# Create and set permissions for volume mount
-RUN mkdir -p /bitnami/wordpress /bitnami/apache && \
-    chown -R 1001:1001 /bitnami && \
-    chmod -R 755 /bitnami
+RUN echo '#!/bin/bash' > /opt/bitnami/scripts/wordpress/entrypoint-wrapper.sh && \
+    echo 'chown -R 1001:1001 /bitnami/wordpress /bitnami/apache 2>/dev/null || true' >> /opt/bitnami/scripts/wordpress/entrypoint-wrapper.sh && \
+    echo 'exec /opt/bitnami/scripts/wordpress/entrypoint.sh "$@"' >> /opt/bitnami/scripts/wordpress/entrypoint-wrapper.sh && \
+    chmod +x /opt/bitnami/scripts/wordpress/entrypoint-wrapper.sh
 
-USER 1001
+ENTRYPOINT ["/opt/bitnami/scripts/wordpress/entrypoint-wrapper.sh"]
+CMD ["/opt/bitnami/scripts/wordpress/run.sh"]
