@@ -4,7 +4,7 @@ Run WordPress locally with a single command using Docker.
 
 # Deploy this setup to Railway
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ZP6RWe?referralCode=ynD8AX&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-bitnami-1?referralCode=ynD8AX&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ## Prerequisites
 
