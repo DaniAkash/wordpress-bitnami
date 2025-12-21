@@ -1,10 +1,8 @@
-# WordPress Local Development
-
-Run WordPress locally with a single command using Docker.
-
-# Deploy this setup to Railway
-
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/wordpress-bitnami-1?referralCode=ynD8AX&utm_medium=integration&utm_source=template&utm_campaign=generic)
+
+# WordPress Bitnami Deployment
+
+This repository provides a reliable way to deploy a WordPress Bitnami image to Railway, offering a robust cloud hosting solution. Additionally, it includes a convenient Docker Compose setup for running WordPress locally, enabling seamless development and testing.
 
 ## Prerequisites
 
